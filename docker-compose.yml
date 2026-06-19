@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: .
+    ports:
+      - "3000:3000"
+    networks:
+      - ballistic_net
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: passwordbersama
+      MYSQL_DATABASE: mydatabase
+    ports:
+      - "3306:3306"
+    networks:
+      - ballistic_net
+
+networks:
+  ballistic_net:
+    driver: bridge
